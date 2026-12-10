@@ -1,16 +1,18 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './sections/Hero';
+import Header from './components/Header';
+import Intro from './sections/Intro';
 import Projects from './sections/Projects';
+import Contact from './sections/Contact';
 import Footer from './components/Footer';
 
 function App() {
     return (
-        <div className="bg-slate-950 min-h-screen text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-200">
-            <Navbar />
+        <div className="mx-auto max-w-5xl px-6 sm:px-10">
+            <Header />
             <main>
-                <Hero />
+                <Intro />
                 <Projects />
+                <Contact />
             </main>
             <Footer />
         </div>

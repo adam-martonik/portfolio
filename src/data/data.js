@@ -1,8 +1,10 @@
 export const personalInfo = {
     name: "Martonik",
     fullName: "Adam Martonik",
-    role: "Software Developer & Študent informatiky na TUKE",
-    intro: "Som študent informatiky na TUKE so záujmom o vývoj moderného softvéru. Momentálne pôsobím ako lektor programovania pre deti v IT – svet mladých, o.z. a popritom pracujem v autopožičovni AT Car SK. Vo voľnom čase aktívne tancujem vo Folklórnom súbore Železiar a sledujem Formulu 1.",
+    role: "Software Developer",
+    lead: "Študujem informatiku na TUKE v Košiciach. Píšem hlavne backend v Jave a Pythone a zaujíma ma softvérová architektúra a sieťová bezpečnosť.",
+    availability: "Hľadám stáž alebo junior pozíciu",
+    interests: "Tancujem vo Folklórnom súbore Železiar a sledujem Formulu 1.",
     email: "work.martonik@gmail.com",
     personalEmail: "adamko.martonik@gmail.com",
     phone: "+421 910 421 244",

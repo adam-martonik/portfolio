@@ -13,9 +13,9 @@
     "deploy": "gh-pages -d dist --repo https://github.com/adam-martonik/portfolio.git"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@tailwindcss/postcss": "^4.3.3",
-    "framer-motion": "^13.1.0",
-    "lucide-react": "^1.31.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
