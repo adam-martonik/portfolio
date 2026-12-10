@@ -1,60 +1,66 @@
 import React from 'react';
-import { projects } from '../data/data';
+import { projects, hackathons, moreProjects, localize } from '../data/content';
+import { useLang } from '../i18n';
 import Section from '../components/Section';
-
-const linkLabel = (p) => p.buttonText || 'Pozrieť projekt';
+import Bullets from '../components/Bullets';
 
 function Stack({ items }) {
+    return <p className="font-mono text-[13px] leading-relaxed text-muted">{items.join(' · ')}</p>;
+}
+
+function ProjectLink({ item }) {
+    const { t } = useLang();
+    if (!item.link) {
+        return <p className="font-mono text-[13px] text-muted">{t.links[item.linkType]}</p>;
+    }
     return (
-        <p className="font-mono text-[13px] leading-relaxed text-muted">
-            {items.join(' · ')}
-        </p>
+        <a href={item.link} target="_blank" rel="noopener noreferrer" className="link inline-block">
+            {t.links[item.linkType]}&nbsp;↗
+        </a>
     );
 }
 
-function Featured({ project, index }) {
+function Entry({ item, index }) {
     return (
         <article className="grid gap-4 sm:grid-cols-[3rem_1fr]">
-            <span className="font-mono text-sm text-muted sm:pt-2">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-                <h3 className="text-2xl font-medium tracking-tight sm:text-[1.75rem]">{project.title}</h3>
-                <p className="mt-1 text-muted">{project.subtitle}</p>
-                <p className="mt-5 max-w-[64ch] leading-relaxed">{project.description}</p>
+            <span className="font-mono text-sm text-muted sm:pt-2">
+                {index != null ? String(index + 1).padStart(2, '0') : ''}
+            </span>
+            <div className="min-w-0">
+                {item.event && <p className="mb-1.5 font-mono text-[13px] text-muted">{item.event}</p>}
+                <h3 className="text-2xl font-medium tracking-tight sm:text-[1.7rem] sm:leading-tight">{item.title}</h3>
+                <Bullets items={item.bullets} className="mt-5 max-w-[66ch]" />
                 <div className="mt-5">
-                    <Stack items={project.techStack} />
+                    <Stack items={item.stack} />
                 </div>
-                <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link mt-5 inline-block"
-                >
-                    {linkLabel(project)}&nbsp;↗
-                </a>
+                <div className="mt-4">
+                    <ProjectLink item={item} />
+                </div>
             </div>
         </article>
     );
 }
 
-function Row({ project }) {
+function Row({ item }) {
     return (
         <li className="border-t border-line first:border-t-0">
             <a
-                href={project.link}
+                href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[1fr_auto]"
+                className="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline"
             >
                 <div className="min-w-0">
-                    <h4 className="font-medium transition-colors group-hover:text-accent">{project.title}</h4>
-                    <p className="mt-0.5 text-[15px] text-muted">{project.subtitle}</p>
-                    <p className="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-muted">{project.description}</p>
-                    <div className="mt-3">
-                        <Stack items={project.techStack} />
+                    <h4 className="font-medium transition-colors group-hover:text-accent">
+                        {item.title}
+                        <span className="text-muted"> — {item.subtitle}</span>
+                    </h4>
+                    <div className="mt-1.5">
+                        <Stack items={item.stack} />
                     </div>
                 </div>
-                <span className="text-[15px] text-muted transition-colors group-hover:text-accent sm:text-right">
-                    {linkLabel(project)}&nbsp;↗
+                <span className="text-[15px] text-muted transition-colors group-hover:text-accent" aria-hidden="true">
+                    GitHub&nbsp;↗
                 </span>
             </a>
         </li>
@@ -62,23 +68,30 @@ function Row({ project }) {
 }
 
 export default function Projects() {
-    const featured = projects.filter((p) => p.highlighted);
-    const rest = projects.filter((p) => !p.highlighted);
+    const { lang, t } = useLang();
 
     return (
         <>
-            <Section id="projekty" label="Projekty">
+            <Section id="projects" label={t.sections.projects}>
                 <div className="space-y-16">
-                    {featured.map((p, i) => (
-                        <Featured key={p.id} project={p} index={i} />
+                    {projects.map((p, i) => (
+                        <Entry key={p.id} item={localize(p, lang)} index={i} />
                     ))}
                 </div>
             </Section>
 
-            <Section label="Ďalšie">
-                <ul className="-mt-6">
-                    {rest.map((p) => (
-                        <Row key={p.id} project={p} />
+            <Section id="hackathons" label={t.sections.hackathons}>
+                <div className="space-y-16">
+                    {hackathons.map((p) => (
+                        <Entry key={p.id} item={localize(p, lang)} />
+                    ))}
+                </div>
+            </Section>
+
+            <Section label={t.sections.more}>
+                <ul className="-mt-5">
+                    {moreProjects.map((p) => (
+                        <Row key={p.id} item={localize(p, lang)} />
                     ))}
                 </ul>
             </Section>

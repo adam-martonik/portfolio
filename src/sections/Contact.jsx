@@ -1,33 +1,33 @@
 import React from 'react';
-import { personalInfo } from '../data/data';
+import { profile } from '../data/content';
+import { useLang } from '../i18n';
 import Section from '../components/Section';
 
 export default function Contact() {
+    const { t } = useLang();
     const channels = [
-        { label: 'Telefón', value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/\s+/g, '')}` },
-        { label: 'GitHub', value: 'adam-martonik', href: personalInfo.github, external: true },
-        { label: 'LinkedIn', value: 'Adam Martonik', href: personalInfo.linkedin, external: true },
+        { label: t.phone, value: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, '')}` },
+        { label: 'GitHub', value: 'adam-martonik', href: profile.github, external: true },
+        { label: 'LinkedIn', value: profile.fullName, href: profile.linkedin, external: true },
     ];
 
     return (
         <>
-            <Section label="Mimo kódu">
-                <p className="max-w-[60ch] leading-relaxed">{personalInfo.interests}</p>
+            <Section label={t.sections.interests}>
+                <p className="max-w-[60ch] leading-relaxed">{t.interests}</p>
             </Section>
 
-            <Section id="kontakt" label="Kontakt">
-                <p className="max-w-[46ch] text-muted">
-                    {personalInfo.availability}. Najrýchlejšie ma zastihnete e-mailom.
-                </p>
+            <Section id="contact" label={t.sections.contact}>
+                <p className="max-w-[46ch] text-muted">{t.contactText}</p>
                 <a
-                    href={`mailto:${personalInfo.email}`}
+                    href={`mailto:${profile.email}`}
                     className="link mt-5 inline-block text-2xl font-medium tracking-tight break-all sm:text-4xl"
                 >
-                    {personalInfo.email}
+                    {profile.email}
                 </a>
                 <dl className="mt-10 grid max-w-md grid-cols-[6rem_1fr] gap-y-3 text-[15px]">
                     {channels.map((c) => (
-                        <React.Fragment key={c.label}>
+                        <React.Fragment key={c.href}>
                             <dt className="font-mono text-[13px] leading-6 text-muted">{c.label}</dt>
                             <dd>
                                 <a
