@@ -1,70 +1,60 @@
-# Martoník — Osobné Portfólio & Softvérové Projekty
+# Adam Martonik — portfólio
 
-<p align="center">
-  <a href="https://adam-martonik.github.io/portfolio">
-    <img src="https://img.shields.io/badge/Live_Demo-adam--martonik.github.io%2Fportfolio-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Live Demo" />
-  </a>
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/CI%2FCD-GitHub_Pages-22c55e?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Pages CI" />
-</p>
+Osobný web: **[adam-martonik.github.io/portfolio](https://adam-martonik.github.io/portfolio)** · [English version](https://adam-martonik.github.io/portfolio/?lang=en)
 
----
+Študujem informatiku na TUKE v Košiciach a zameriavam sa na automatizáciu a optimalizáciu procesov. Baví ma nájsť opakovanú manuálnu prácu, pochopiť, ako v praxi prebieha, a nahradiť ju nástrojom, ktorý šetrí čas a znižuje chybovosť.
 
-## 👨‍💻 O mne
+## Čo je na webe
 
-Ahoj! Som **Martoník**, študent informatiky na **Technickej univerzite v Košiciach (TUKE)** so zameraním na vývoj softvéru, backend a sieťovú bezpečnosť. 
+- **Projekty:** automatizácia spracovania CEAH ticketov (Python, lokálny LLM cez Ollama), [Group Attendance Automation](https://github.com/adam-martonik/attendance-automation-showcase), [Job Alert Scraper](https://github.com/adam-martonik/email_jobs)
+- **Hackathony:** Dr. House na TelIT 2026 (Deutsche Telekom IT), [Self-Diagnostic Kiosk](https://self-diagnostics-u2hg.onrender.com/) na Hack jak Brno
+- **Ďalšie na GitHube:** [KlubManager SaaS](https://github.com/adam-martonik/klubmanager-showcase), [Vulnerability Lookup](https://github.com/adam-martonik/Vulnerability_Lookup_Personal_network), [Budget Planner](https://github.com/adam-martonik/budget)
+- Pracovné skúsenosti, vzdelanie, zručnosti a kontakt
 
-- 🚀 **Kde momentálne pôsobím:**
-  - **Lektor programovania pre deti** v *IT – svet mladých, o.z.* (výučba algoritmizácie a logiky cez Code.org).
-  - **Brigádnik** v *AT Car SK, s. r. o.* (správa zmlúv, interný systém a komunikácia s klientmi).
-- 🎭 **Záujmy:** Aktívny tanečník vo **Folklórnom súbore Železiar** a fanúšik **Formuly 1**.
+Celý web je v slovenčine aj angličtine.
 
-🌐 **[Otvoriť živé portfólio na webe →](https://adam-martonik.github.io/portfolio)**
+## Technológie
 
----
+React 18, Vite, Tailwind CSS 4 a písmo IBM Plex Sans/Mono (cez Fontsource, bez externých požiadaviek). Žiadne animačné ani ikonové knižnice. Svetlý a tmavý režim sa riadi nastavením systému.
 
-## ⭐ Hlavné softvérové projekty (Top Highlighty)
-
-### 1. [KlubManager SaaS](https://github.com/adam-martonik/klubmanager-showcase) — Multi-tenant platforma pre kluby a súbory
-* **Stack:** `Java 21`, `Spring Boot 3.4`, `React 18`, `TypeScript`, `PostgreSQL`, `Docker Compose`, `PWA`
-* **Kľúčové vlastnosti:**
-  - Multi-tenancy v PostgreSQL s izoláciou dát na úrovni databázy cez Hibernate 6 `@TenantId`.
-  - Vlastná binárna implementácia slovenského bankového štandardu **Pay by Square** podľa SBA špecifikácie (CRC32 $\rightarrow$ LZMA $\rightarrow$ Base32Hex $\rightarrow$ QR kód).
-  - Automatické párovanie platieb z bankových výpisov **SEPA XML (camt.053)** a CSV.
-  - Obojsmerná integrácia s Google Sheets API a offline PWA dochádzka. Kompletná dokumentácia podľa Waterfall metodiky (SRS, SDD, Test Plan).
-
----
-
-### 2. [Vulnerability Lookup](https://github.com/adam-martonik/Vulnerability_Lookup_Personal_network) — Osobný bezpečnostný sieťový audítor
-* **Stack:** `Python 3.11+`, `Sockets`, `CIRCL VLOOKUP API`, `NIST NVD v2.0`, `SQLite`, `CVSS 3.1`
-* **Kľúčové vlastnosti:**
-  - Defenzívny audit lokálnych sietí chránený validátorom **RFC 1918 Private Network Guard**.
-  - Pasívny service banner grabbing s mapovaním na štandardizované CPE 2.3 formáty.
-  - Asynchrónne vyhľadávanie CVE a CVSS skóre cez CIRCL VLOOKUP a NIST NVD API s lokálnou SQLite TTL cache.
-  - Generovanie interaktívneho HTML dashboardu pre vizualizáciu bezpečnostného stavu sieťových zariadení.
-
----
-
-## 🛠️ Lokálne spustenie projektu
+## Spustenie
 
 ```bash
-# 1. Klonovanie repozitára
 git clone https://github.com/adam-martonik/portfolio.git
 cd portfolio
-
-# 2. Inštalácia závislostí
 npm install --legacy-peer-deps
-
-# 3. Spustenie lokálneho vývojového servera
 npm run dev
 ```
 
-Aplikácia sa automaticky nasadzuje na **GitHub Pages** pri každom pushe do vetvy `main` pomocou GitHub Actions workflowu.
+Web potom beží na `http://localhost:5173/portfolio/`.
 
----
+## Úprava obsahu
 
-<p align="center">
-  <b>Adam Martoník</b> &bull; Košice, Slovensko &bull; <a href="mailto:work.martonik@gmail.com">work.martonik@gmail.com</a>
-</p>
+Všetky texty sú v jednom súbore, [`src/data/content.js`](src/data/content.js):
+
+- `profile` obsahuje kontakty a odkazy spoločné pre oba jazyky.
+- `ui` obsahuje texty rozhrania a úvodu, oddelene pre `sk` a `en`.
+- `projects`, `hackathons`, `moreProjects`, `experience`, `education` a `skills` majú spoločné polia (technológie, odkaz) a preložené texty v kľúčoch `sk` a `en`.
+
+Nový projekt pridáš ako ďalšiu položku do príslušného poľa a vyplníš obe jazykové verzie.
+
+Jazyk sa vyberá v tomto poradí: parameter `?lang=sk` alebo `?lang=en` v URL, potom voľba uložená z prepínača v hlavičke, a nakoniec jazyk prehliadača (slovenčina a čeština dostanú SK, ostatné EN). Logika je v [`src/i18n.jsx`](src/i18n.jsx).
+
+## Štruktúra
+
+```
+src/
+  data/content.js      obsah webu (SK + EN)
+  i18n.jsx             výber a prepínanie jazyka
+  sections/            Intro, Projects, Experience, Contact
+  components/          Header, Footer, Section, Bullets
+  index.css            farby, písmo, štýl odkazov
+```
+
+## Nasadenie
+
+Každý push do vetvy `main` spustí workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), ktorý web zostaví a nasadí na GitHub Pages. Nová verzia je online zvyčajne do minúty.
+
+## Kontakt
+
+[work.martonik@gmail.com](mailto:work.martonik@gmail.com) · [LinkedIn](https://www.linkedin.com/in/adam-martonik-567a89385/) · [GitHub](https://github.com/adam-martonik)
